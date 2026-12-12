@@ -1,0 +1,302 @@
+---
+import "../styles/global.css";
+
+const baseUrl = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const asset = (path) => `${baseUrl}${path}`;
+
+const products = [
+  {
+    brand: "Bath & Body Works",
+    name: "Fireside Flurries",
+    description: "Fine fragrance mist · ~75% left · label date: 05/2026",
+    price: 699,
+    category: "fragrance",
+    tone: "rose",
+    image: "fireflies-front.webp",
+    imageAlt: "Bath & Body Works Fireside Flurries fragrance mist",
+    width: 1080,
+    height: 1440,
+    back: "fireflies-back.webp",
+    backAlt: "Back label of the Fireside Flurries mist, including its printed date",
+  },
+  {
+    brand: "Wella Professionals",
+    name: "EIMI Thermal Image",
+    description: "Heat protectant spray · 150 ml",
+    price: 370,
+    category: "hair care",
+    tone: "lilac",
+    image: "thermal-image-front.webp",
+    imageAlt: "Wella Professionals EIMI Thermal Image heat protectant spray",
+    width: 1000,
+    height: 1333,
+    back: "thermal-image-back.webp",
+    backAlt: "Back label of the Wella Thermal Image bottle",
+  },
+  {
+    brand: "L’Oréal Paris",
+    name: "Elnett Hairspray",
+    description: "75 ml · used for about 2 sprays",
+    price: 190,
+    category: "hair styling",
+    tone: "peach",
+    image: "elnett-front.webp",
+    imageAlt: "L’Oréal Paris Elnett Strong Hold hairspray, 75 ml",
+    width: 1000,
+    height: 1333,
+    back: "elnett-back.webp",
+    backAlt: "Back label of the L’Oréal Elnett hairspray",
+  },
+  {
+    brand: "Peripera",
+    name: "06 Morning Blush",
+    description: "Pure Blushed Sunshine Cheek · lightly used",
+    price: 200,
+    category: "makeup",
+    tone: "rose",
+    image: "peripera-front.webp",
+    imageAlt: "Peripera Pure Blushed Sunshine Cheek blush in shade 06 Morning Blush",
+    width: 1080,
+    height: 1440,
+    back: "peripera-back.webp",
+    backAlt: "Back label of the Peripera 06 Morning Blush compact",
+  },
+].map((product) => {
+  const message = `Hey, I was enquiring abt the ${product.name}.`;
+  const subject = `Question about ${product.name}`;
+  const redditHref = `https://www.reddit.com/message/compose/?to=potatostew27&subject=${encodeURIComponent(subject)}&message=${encodeURIComponent(message)}`;
+  return { ...product, message, redditHref };
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f4">
+    <meta
+      name="description"
+      content="A tiny preloved beauty shop. Browse the current naenoodle shop finds and DM for details."
+    >
+    <meta property="og:title" content="naenoodle shop">
+    <meta
+      property="og:description"
+      content="Little preloved beauty finds, looking for a new vanity."
+    >
+    <meta property="og:type" content="website">
+    <link rel="preload" as="image" href={asset("thermal-image-front.webp")} fetchpriority="high">
+    <title>naenoodle shop — little finds, looking for a new home</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="naenoodle shop home">
+        <span class="bow" aria-hidden="true"></span>
+        <span>naenoodle <b>shop</b></span>
+      </a>
+      <a class="header-link" href="#finds">shop</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Preloved<br><em>beauty finds.</em></h1>
+          <a class="button button-dark" href="#finds">View products</a>
+          <p class="shipping-note">Prices are negotiable. Shipping is extra.</p>
+        </div>
+
+        <div class="hero-art" aria-label="A peek at the four available beauty finds">
+          <span class="flower flower-hero" aria-hidden="true">✿</span>
+          <span class="food-doodle food-burger" aria-hidden="true">
+            <svg viewBox="0 0 72 60" focusable="false">
+              <path d="M9 27C10 15 21 7 36 7s26 8 27 20H9Z" fill="#f3bd75" stroke="#7c4c48" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M14 30h44l-4 7H18l-4-7Z" fill="#80aa70" stroke="#7c4c48" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="m18 37 7-5 8 6 8-6 8 5 7-5 4 9H14l4-4Z" fill="#f0ce72" stroke="#7c4c48" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M14 42h44l-3 6H17l-3-6Z" fill="#87564a" stroke="#7c4c48" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M11 50h50c-2 5-7 7-13 7H24c-6 0-11-2-13-7Z" fill="#efc17d" stroke="#7c4c48" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="m27 17 2-2m7 0 2 2m7-2 2 2" fill="none" stroke="#fff1d2" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="31" cy="27" r="1.5" fill="#573e42"/>
+              <circle cx="42" cy="27" r="1.5" fill="#573e42"/>
+              <path d="M34 30c2 2 4 2 6 0" fill="none" stroke="#573e42" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="food-doodle food-berry" aria-hidden="true">🍓</span>
+          <div class="hero-art-gallery">
+            <img
+              src={asset("fireflies-front.webp")}
+              alt="Bath & Body Works Fireside Flurries fragrance mist"
+              width="1080"
+              height="1440"
+            >
+            <img
+              src={asset("thermal-image-front.webp")}
+              alt="Wella EIMI Thermal Image heat protectant"
+              width="1000"
+              height="1333"
+              fetchpriority="high"
+            >
+            <img
+              src={asset("elnett-front.webp")}
+              alt="L’Oréal Elnett hairspray"
+              width="1000"
+              height="1333"
+            >
+            <img
+              src={asset("peripera-front.webp")}
+              alt="Peripera 06 Morning Blush"
+              width="1080"
+              height="1440"
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="finds-section" id="finds" aria-labelledby="finds-title">
+        <div class="section-heading">
+          <h2 id="finds-title">For sale</h2>
+          <p class="section-aside"><span aria-hidden="true">✿</span> Negotiable · shipping extra</p>
+        </div>
+
+        <div class="product-grid">
+          {products.map((product) => (
+            <article class={`product-card card-${product.tone}`}>
+              <div class="product-image">
+                <span class="image-label">{product.category}</span>
+                <div class="product-gallery">
+                  <figure>
+                    <button
+                      class="photo-zoom"
+                      type="button"
+                      data-image={asset(product.image)}
+                      data-alt={product.imageAlt}
+                      aria-label={`Enlarge front photo of ${product.name}`}
+                    >
+                      <img
+                        src={asset(product.image)}
+                        alt={product.imageAlt}
+                        width={product.width}
+                        height={product.height}
+                      >
+                    </button>
+                    <figcaption>front</figcaption>
+                  </figure>
+                  <figure>
+                    <button
+                      class="photo-zoom"
+                      type="button"
+                      data-image={asset(product.back)}
+                      data-alt={product.backAlt}
+                      aria-label={`Enlarge back photo of ${product.name}`}
+                    >
+                      <img
+                        src={asset(product.back)}
+                        alt={product.backAlt}
+                        width={1000}
+                        height={1333}
+                      >
+                    </button>
+                    <figcaption>back</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="product-copy">
+                <p class="product-brand">{product.brand}</p>
+                <h3>{product.name}</h3>
+                <p class="product-description">{product.description}</p>
+                <div class="product-bottom">
+                  <span class="price">₹{product.price}</span>
+                  <span class="product-actions">
+                    <a
+                      class="ask-link"
+                      href={product.redditHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Ask on Reddit</a>
+                    <a
+                      class="discord-link"
+                      href="https://discord.com/app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-message={product.message}
+                    >Discord</a>
+                  </span>
+                </div>
+                <p class="copy-status" aria-live="polite"></p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <span class="flower flower-contact flower-contact-left" aria-hidden="true">✿</span>
+        <h2 id="contact-title">DM me</h2>
+        <div class="contact-channels" aria-label="Contact naenoodle shop">
+          <a
+            class="channel-chip"
+            href="https://discord.com/app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Discord: @dragonslaye_r</a>
+          <a
+            class="channel-chip"
+            href="https://www.reddit.com/user/potatostew27/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Reddit: u/potatostew27</a>
+        </div>
+        <span class="flower flower-contact flower-contact-right" aria-hidden="true">❀</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#" aria-label="naenoodle shop home">
+        <span class="bow" aria-hidden="true"></span>
+        <span>naenoodle <b>shop</b></span>
+      </a>
+    </footer>
+
+    <dialog class="photo-viewer" id="photo-viewer" aria-label="Enlarged product photo">
+      <form method="dialog">
+        <button class="viewer-close" aria-label="Close enlarged photo">×</button>
+      </form>
+      <img class="viewer-image" id="viewer-image" alt="">
+    </dialog>
+
+    <script>
+      const photoViewer = document.querySelector("#photo-viewer");
+      const viewerImage = document.querySelector("#viewer-image");
+
+      document.querySelectorAll(".photo-zoom").forEach((button) => {
+        button.addEventListener("click", () => {
+          viewerImage.src = button.dataset.image;
+          viewerImage.alt = button.dataset.alt;
+          photoViewer.showModal();
+        });
+      });
+
+      photoViewer.addEventListener("click", (event) => {
+        if (event.target === photoViewer) photoViewer.close();
+      });
+
+      photoViewer.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") photoViewer.close();
+      });
+
+      document.querySelectorAll(".discord-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          const status = link.closest(".product-copy").querySelector(".copy-status");
+          navigator.clipboard.writeText(link.dataset.message)
+            .then(() => {
+              status.textContent = "Copied. Find @dragonslaye_r and paste.";
+            })
+            .catch(() => {
+              status.textContent = `Copy: ${link.dataset.message}`;
+            });
+        });
+      });
+    </script>
+  </body>
+</html>
